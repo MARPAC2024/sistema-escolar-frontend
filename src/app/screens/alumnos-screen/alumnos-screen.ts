@@ -61,6 +61,7 @@ export class AlumnosScreen implements OnInit {
     }
   }
 
+  // Se ejecuta al cargar la pantalla
   ngOnInit(): void {
     this.name_user = this.authService.getUserCompleteName();
     this.rol = this.authService.getUserRole();

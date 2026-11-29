@@ -60,6 +60,7 @@ export class MaestrosScreen implements OnInit {
     }
   }
 
+  // Se ejecuta al cargar la pantalla
   ngOnInit(): void {
     this.name_user = this.authService.getUserCompleteName();
     this.rol = this.authService.getUserRole();
@@ -107,6 +108,7 @@ export class MaestrosScreen implements OnInit {
     }
   }
 
+  // obtiene la lista de maestros mediante una petición GET al backend
   public obtenerMaestros(): void {
     this.cargando = true;
     this.maestrosService.obtenerListaMaestros().subscribe({

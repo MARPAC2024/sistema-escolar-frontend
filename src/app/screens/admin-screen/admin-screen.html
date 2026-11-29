@@ -23,6 +23,8 @@
           <table class="table table-striped table-hover table-bordered align-middle">
             <thead>
               <tr>
+                <!-- <th class="text-center">No.</th> -->
+                <th class="text-center">No.</th>
                 <th>Clave Admin</th>
                 <th>Nombre Completo</th>
                 <th>Email</th>
@@ -36,8 +38,10 @@
             <tbody>
 
               <!-- Se recorren los administradores obtenidos del backend -->
-              @for (element of administradores; track element.id) {
+              @for (element of administradores; track element.id; let i = $index) {
                 <tr>
+                  <!-- <td class="text-center">{{ i + 1 }}</td> -->
+                  <td class="text-center">{{ i + 1 }}</td>
                   <td>{{ element.clave_admin }}</td>
                   <td>{{ element.user.first_name }} {{ element.user.last_name }}</td>
                   <td>{{ element.user.email }}</td>

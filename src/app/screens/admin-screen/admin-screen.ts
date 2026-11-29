@@ -30,6 +30,7 @@ export class AdminScreen implements OnInit {
   public cargando: boolean = false;
 
   public displayedColumns: string[] = [
+    'id',
     'clave_admin',
     'nombre',
     'email',
@@ -48,6 +49,7 @@ export class AdminScreen implements OnInit {
     }
   }
 
+  // Se ejecuta al cargar la pantalla
   ngOnInit(): void {
     // El nombre y el rol se toman de las cookies de sesión guardadas al iniciar sesión
     this.name_user = this.authService.getUserCompleteName();
