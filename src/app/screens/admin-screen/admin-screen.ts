@@ -39,12 +39,12 @@ export class AdminScreen implements OnInit {
     'eliminar'
   ];
 
-  public dataSource = new MatTableDataSource<AdministradorApi>([]);
+  public administradores: AdministradorApi[] = [];
 
   // La tabla está dentro de un @if, por eso el paginador se asigna cuando aparece en la vista
   @ViewChild(MatPaginator) set paginator(paginator: MatPaginator | undefined) {
     if (paginator) {
-      this.dataSource.paginator = paginator;
+      this.administradores = [...this.administradores]; // Forzar actualización de la tabla
     }
   }
 
@@ -59,14 +59,19 @@ export class AdminScreen implements OnInit {
   // Obtiene la lista de administradores y la asigna a la tabla
   public obtenerAdmins(): void {
     this.cargando = true;
+
     this.administradoresService.obtenerListaAdmins().pipe(
       finalize(() => this.cargando = false)
     ).subscribe({
       next: (response) => {
-        this.dataSource.data = response;
+        this.administradores = response;
         console.log('Lista de administradores:', response);
       },
-      error: () => this.notificationService.error('No se pudo obtener la lista de administradores'),
+      error: () => {
+        this.notificationService.error(
+          'No se pudo obtener la lista de administradores'
+        );
+      }
     });
   }
 

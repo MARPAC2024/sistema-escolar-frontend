@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
+import { MatSort } from '@angular/material/sort';
 import { Router } from '@angular/router';
 import { SHARED_IMPORTS } from '../../shared/shared.imports';
 import { PageHeader } from '../../partials/page-header/page-header';
@@ -29,8 +30,10 @@ export class AlumnosScreen implements OnInit {
   public cargando: boolean = false;
 
   public displayedColumns: string[] = [
+    'id',
     'matricula',
     'nombre',
+    'apellidos',
     'email',
     'fecha_nacimiento',
     'curp',
@@ -51,12 +54,60 @@ export class AlumnosScreen implements OnInit {
     }
   }
 
+  // Se vincula el ordenamiento cuando aparece la tabla
+  @ViewChild(MatSort) set sort(sort: MatSort | undefined) {
+    if (sort) {
+      this.dataSource.sort = sort;
+    }
+  }
+
   ngOnInit(): void {
     this.name_user = this.authService.getUserCompleteName();
     this.rol = this.authService.getUserRole();
+
+    // Configuración del ordenamiento
+    this.dataSource.sortingDataAccessor = (item, property) => {
+      switch (property) {
+        case 'id':
+          return item.id;
+
+        case 'matricula':
+          return item.matricula;
+
+        case 'nombre':
+          return item.user.first_name.toLowerCase();
+
+        case 'apellidos':
+          return item.user.last_name.toLowerCase();
+
+        default:
+          return '';
+      }
+    };
+
+    // Configuración del filtro de búsqueda por nombre y apellidos
+    this.dataSource.filterPredicate = (data, filter) => {
+      const nombreCompleto =
+        `${data.user.first_name} ${data.user.last_name}`;
+
+      return nombreCompleto.toLowerCase().includes(filter);
+    };
+
     this.obtenerAlumnos();
   }
 
+  // Aplica el filtro escrito por el usuario
+  public aplicarFiltro(event: Event): void {
+    const valor = (event.target as HTMLInputElement).value;
+
+    this.dataSource.filter = valor.trim().toLowerCase();
+
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
+    }
+  }
+
+  // Obtiene los alumnos mediante una petición GET
   public obtenerAlumnos(): void {
     this.cargando = true;
     this.alumnosService.obtenerListaAlumnos().subscribe({

@@ -96,7 +96,7 @@
       @if (errors.confirmar_password) {
         <div class="invalid-feedback">{{ errors.confirmar_password }}</div>
       }
-	  
+
       <!-- Fecha de nacimiento -->
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>Fecha de nacimiento</mat-label>
@@ -123,7 +123,7 @@
           maxlength="18"
           [(ngModel)]="alumno.curp"
           placeholder="Escribe CURP"
-          style="text-transform: uppercase;">
+          class="text-uppercase">
         <mat-hint align="end">{{ alumno.curp.length || 0 }}/18</mat-hint>
       </mat-form-field>
       @if (errors.curp) {
@@ -139,7 +139,7 @@
           maxlength="13"
           [(ngModel)]="alumno.rfc"
           placeholder="Escribe RFC"
-          style="text-transform: uppercase;">
+          class="text-uppercase">
         <mat-hint align="end">{{ alumno.rfc.length || 0 }}/13</mat-hint>
       </mat-form-field>
       @if (errors.rfc) {
