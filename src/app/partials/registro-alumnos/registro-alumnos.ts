@@ -1,108 +1,107 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
-import { Router } from '@angular/router';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatDatepickerInputEvent } from '@angular/material/datepicker';
 import { SHARED_IMPORTS } from '../../shared/shared.imports';
 import { AlumnosService } from '../../services/alumnos-service';
+import { NotificationService } from '../../services/tools/notification-service';
+import { DatosAlumno, ErroresFormulario, RegistroAlumno } from '../../interfaces/usuarios.interfaces';
+import { mensajeError } from '../../shared/mensaje-error';
 
 @Component({
   selector: 'app-registro-alumnos',
-  standalone: true,
   imports: [
     ...SHARED_IMPORTS
   ],
+  providers: [provideNativeDateAdapter()],
   templateUrl: './registro-alumnos.html',
-  styleUrl: './registro-alumnos.scss'
+  styleUrl: './registro-alumnos.scss',
 })
 export class RegistroAlumnos implements OnInit {
-  @Input() rol: string = "";
-  @Input() datos_user: any = {};
+  @Input() rol: string = '';
+  @Input() datos_user: DatosAlumno = {} as DatosAlumno;
 
-  public alumno: any = {};
-  public errors: any = {};
+  private location = inject(Location);
+  private alumnosService = inject(AlumnosService);
+  private notificationService = inject(NotificationService);
+
+  public alumno: RegistroAlumno = this.alumnosService.esquemaAlumno();
+  public errors: ErroresFormulario = {};
   public editar: boolean = false;
-  public token: string = "";
+  public enviando: boolean = false;
 
-  // Para contraseñas
+  // Variables para el campo de contraseña
   public hide_1: boolean = false;
   public hide_2: boolean = false;
   public inputType_1: string = 'password';
   public inputType_2: string = 'password';
 
-  constructor(
-    private location: Location,
-    private router: Router,
-    private alumnosService: AlumnosService
-  ) {}
+  // Fecha que muestra el datepicker; el valor que se envía se guarda en alumno.fecha_nacimiento
+  public fechaVisual: Date | null = null;
 
   ngOnInit(): void {
-    this.alumno = this.alumnosService.esquemaAlumno();
-    this.alumno.rol = this.rol;
-    console.log("Datos alumno: ", this.alumno);
+    this.alumno.rol = this.rol || 'alumno';
   }
 
-  public regresar() {
+  public regresar(): void {
     this.location.back();
   }
 
-  public registrar() {
-    this.errors = {};
+  public showPassword(): void {
+    this.inputType_1 = this.hide_1 ? 'password' : 'text';
+    this.hide_1 = !this.hide_1;
+  }
+
+  public showPwdConfirmar(): void {
+    this.inputType_2 = this.hide_2 ? 'password' : 'text';
+    this.hide_2 = !this.hide_2;
+  }
+
+  public registrar(): void {
     this.errors = this.alumnosService.validarAlumno(this.alumno, this.editar);
+
     if (Object.keys(this.errors).length > 0) {
-      return false;
+      return;
     }
 
-    // Validar coincidencia de contraseñas
-    if (this.alumno.password === this.alumno.confirmar_password) {
-      alert("Validación exitosa: Alumno listo para registrarse");
-      console.log("Alumno a registrar: ", this.alumno);
-      // Aquí irá la llamada al servicio HTTP en la siguiente práctica
-    } else {
-      alert("Las contraseñas no coinciden");
-      this.alumno.password = "";
-      this.alumno.confirmar_password = "";
-    }
-    return true;
+    // El backend espera la fecha como YYYY-MM-DD; la validación garantiza que no es nula
+    const data = {
+      ...this.alumno,
+      rol: this.rol || 'alumno',
+      fecha_nacimiento: this.formatearFecha(this.alumno.fecha_nacimiento as Date),
+    };
+
+    this.enviando = true;
+    this.alumnosService.registrarAlumno(data).subscribe({
+      next: () => {
+        this.enviando = false;
+        this.notificationService.success('Alumno registrado correctamente');
+        this.regresar();
+      },
+      error: (error) => {
+        this.enviando = false;
+        this.notificationService.error(mensajeError(error, 'Error al registrar el alumno'));
+      }
+    });
   }
 
-  public actualizar() {
-    // Lógica de actualización
+  public actualizar(): void {}
+
+  // Se ejecuta al elegir una fecha en el calendario o al escribirla en el campo
+  public changeFecha(event: MatDatepickerInputEvent<Date>): void {
+    this.alumno.fecha_nacimiento = event.value;
   }
 
-  // Funciones para password
-  showPassword() {
-    if (this.inputType_1 === 'password') {
-      this.inputType_1 = 'text';
-      this.hide_1 = true;
-    } else {
-      this.inputType_1 = 'password';
-      this.hide_1 = false;
-    }
-  }
-
-  showPwdConfirm() {
-    if (this.inputType_2 === 'password') {
-      this.inputType_2 = 'text';
-      this.hide_2 = true;
-    } else {
-      this.inputType_2 = 'password';
-      this.hide_2 = false;
-    }
-  }
-
-  // Función para detectar el cambio de fecha del Datepicker
-  public changeFecha(event: any) {
-    console.log(event);
-    this.alumno.fecha_nacimiento = event.value.toISOString().split("T")[0];
-  }
-
-  public soloLetras(event: KeyboardEvent) {
-    const charCode = event.key.charCodeAt(0);
-    if (
-      !(charCode >= 65 && charCode <= 90) &&  // Letras mayúsculas
-      !(charCode >= 97 && charCode <= 122) && // Letras minúsculas
-      charCode !== 32                         // Espacio
-    ) {
+  public soloLetras(event: KeyboardEvent): void {
+    // Permite letras, incluidas las acentuadas y la ñ, y espacios
+    if (!/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ ]$/.test(event.key)) {
       event.preventDefault();
     }
+  }
+
+  private formatearFecha(fecha: Date): string {
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+    const dia = String(fecha.getDate()).padStart(2, '0');
+    return `${fecha.getFullYear()}-${mes}-${dia}`;
   }
 }

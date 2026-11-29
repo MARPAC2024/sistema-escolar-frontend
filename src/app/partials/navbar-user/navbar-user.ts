@@ -14,11 +14,8 @@ import { AuthService } from '../../services/auth-service';
 export class NavbarUser implements OnInit {
   @Output() sidebarToggle = new EventEmitter<void>();
 
-  public expandedMenu: string | null = null;
   public userInitial = '';
   public isMobileView = false;
-  public showUserMenu = false;
-  public mobileOpen = false;
 
   paletteMode: 'light' | 'dark' = 'light';
 
@@ -41,7 +38,6 @@ export class NavbarUser implements OnInit {
     }
   };
 
-  private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
 
   constructor() {

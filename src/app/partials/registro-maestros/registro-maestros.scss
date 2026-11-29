@@ -157,45 +157,9 @@ mat-form-field {
   margin-left: 2.5rem;
 }
 
-
-/* =========================
-   Ajustes adicionales para Materias
-   ========================= */
-.select-materias {
-  width: 90%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-}
-
-.title-materias {
-  font-size: 18px;
-  font-family: Nexa-Bold;
-  color: #231F20;
-}
-
-.checkbox-group {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  margin-bottom: 0.35rem;
-}
-
-.d-checkbox-nombre {
-  font-size: 15px;
-  font-family: Nexa;
-  color: #231F20;
-  margin-left: 5px;
-}
-
-
-
-/* =========================
-   Ajustes adicionales para convertir a mayúsculas
-   ========================= */
-.uppercase-input {
-  text-transform: uppercase;
+.materias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  width: 100%;
+  margin-bottom: 0.5rem;
 }
