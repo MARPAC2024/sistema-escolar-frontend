@@ -84,6 +84,72 @@ $font-bold: 'Nexa-Bold';
   animation-fill-mode: backwards;
 }
 
+//////////////////////////////////////////////////////
+// Neón: Efecto de respiración neón del logotipo
+@keyframes neonPulsePurpleBlue {
+  0% {
+    filter:
+      drop-shadow(0 0 3px #7928FF)
+      drop-shadow(0 0 6px #7928FF)
+      drop-shadow(0 0 9px #00E5FF);
+  }
+
+  50% {
+    filter:
+      drop-shadow(0 0 5px #9333EA)
+      drop-shadow(0 0 10px #00E5FF)
+      drop-shadow(0 0 15px #9333EA);
+  }
+
+  100% {
+    filter:
+      drop-shadow(0 0 4px #00E5FF)
+      drop-shadow(0 0 8px #00E5FF)
+      drop-shadow(0 0 14px #7928FF);
+  }
+}
+
+// Respetar preferencias de movimiento reducido
+@media (prefers-reduced-motion: reduce) {
+  .logo-buap {
+    animation: none;
+    transition: none;
+  }
+
+  .logo-buap:hover {
+    transform: none;
+  }
+}
+//////////////////////////////////////////////////////
+// ==========================================================
+// EFECTO RESPIRACIÓN NEÓN - IMAGEN DE BIENVENIDA
+// ==========================================================
+
+@keyframes neonPulseIllustration {
+
+  0% {
+    box-shadow:
+      0 0 5px rgba(107, 33, 168, 0.4),
+      0 0 10px rgba(208, 0, 200, 0.3),
+      0 0 15px rgba(0, 229, 255, 0.2);
+  }
+
+  50% {
+    box-shadow:
+      0 0 10px rgba(208, 0, 200, 0.6),
+      0 0 20px rgba(107, 33, 168, 0.5),
+      0 0 30px rgba(0, 229, 255, 0.3);
+  }
+
+  100% {
+    box-shadow:
+      0 0 8px rgba(0, 229, 255, 0.5),
+      0 0 16px rgba(107, 33, 168, 0.5),
+      0 0 25px rgba(208, 0, 200, 0.4);
+  }
+}
+//////////////////////////////////////////////////////
+
 // ==========================================================
 // 3. CONFIGURACIÓN TIPOGRÁFICA DEL COMPONENTE
 // ==========================================================
@@ -121,7 +187,8 @@ select {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+  //background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+  background: linear-gradient(135deg, #08051D 0%, #201044 50%, #480B60 100% );
 }
 
 .login-container {
@@ -151,6 +218,7 @@ select {
   background: #fff;
 }
 
+/*
 // Identidad institucional
 .login-brand {
   display: flex;
@@ -172,6 +240,57 @@ select {
   font-weight: bold;
   color: #1976d2;
 }
+*/
+
+///////////////////////////////////////// Neón
+// Identidad visual del Sistema Escolar
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.logo-buap {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 6px #00E5FF)
+    drop-shadow(0 0 12px #7928FF);
+
+  transition: transform 0.3s ease;
+
+  // Neón: Efecto de respiración neón del logotipo
+  animation: neonPulsePurpleBlue 3s ease-in-out infinite alternate;
+}
+
+.logo-buap:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.brand-title {
+  margin-top: 8px;
+  font-family: $font-bold;
+  font-size: 1.5rem;
+  font-weight: bold;
+  //color: #201044;
+  color: #6B21A8;
+
+  span {
+    /*
+    color: #7928FF;
+    text-shadow: 0 0 8px rgba(121, 40, 255, 0.35);
+    */
+    color: #D000C8;
+    text-shadow: 0 0 8px rgba(208, 0, 200, 0.35);
+
+    transition: all 0.3s ease;
+  }
+}
+//////////////////////////////////////////////
 
 // Título y subtítulo
 .login-title {
@@ -467,7 +586,24 @@ select {
 
   object-fit: cover;
   border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(44, 62, 80, 0.12);
+
+  // box-shadow: 0 4px 16px rgba(44, 62, 80, 0.12);
+
+  // Neón
+  box-shadow:
+    0 0 8px rgba(107, 33, 168, 0.4),
+    0 0 16px rgba(208, 0, 200, 0.3);
+
+  // Transición suave
+  transition: transform 0.3s ease;
+
+  // Efecto de respiración
+  animation: neonPulseIllustration 3s ease-in-out infinite alternate;
+}
+
+// Efecto de ampliación y rotación
+.login-illustration:hover {
+  transform: scale(1.1) rotate(-5deg);
 }
 
 // ==========================================================
@@ -591,3 +727,25 @@ select {
     transition: none;
   }
 }
+
+
+////////////////////////////////////////
+// Neón: Efecto de respiración neón del logotipo
+// Accesibilidad
+@media (prefers-reduced-motion: reduce) {
+  .login-illustration {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-illustration {
+    animation: none;
+    transition: none;
+  }
+
+  .login-illustration:hover {
+    transform: none;
+  }
+}
+///////////////////////////////////////

@@ -32,6 +32,33 @@ $sombra-card: 0 4px 24px rgba(0, 0, 0, 0.07);
 /* =========================
    Título de la tabla
    ========================= */
+
+///////////
+/* Encabezado con identidad visual neón */
+.alert-primary {
+  background: linear-gradient(
+    135deg,
+    #201044 0%,
+    #6B21A8 50%,
+    #480B60 100%
+  );
+
+  border: 1px solid #D000C8;
+  border-left: 5px solid #D000C8;
+  border-radius: 8px;
+
+  color: #FFFFFF;
+
+  box-shadow:
+    0 0 8px rgba(107, 33, 168, 0.25),
+    0 0 15px rgba(208, 0, 200, 0.15);
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+///////////
+
 .title-table {
   display: block;
   padding: 0 8px;
@@ -41,10 +68,16 @@ $sombra-card: 0 4px 24px rgba(0, 0, 0, 0.07);
   color: $color-texto-tema;
   text-align: center;
   text-transform: capitalize;
-  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
+///////////
+.alert-primary .title-table {
+  color: #FFFFFF;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.20);
+}
+///////////
+///
 @media (min-width: 576px) {
   .title-table {
     padding: 0;
@@ -66,7 +99,6 @@ $sombra-card: 0 4px 24px rgba(0, 0, 0, 0.07);
 /* Solo la tabla hace scroll horizontal; el paginador permanece visible */
 .mat-elevation-z8 {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   box-shadow: none;
 }
 

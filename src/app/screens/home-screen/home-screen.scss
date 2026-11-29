@@ -1,49 +1,261 @@
-/* Cuadrícula de accesos rápidos del Home */
+/* ==========================================================
+   SISTEMA ESCOLAR
+   Componente: Home Screen
+   Identidad visual: Neón
+   ========================================================== */
+
+// ==========================================================
+// 1. CUADRÍCULA DE ACCESOS RÁPIDOS
+// ==========================================================
+
 .accesos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+
   gap: 1.5rem;
   padding: 0;
 }
 
+// ==========================================================
+// 2. ENLACES DE LAS TARJETAS
+// ==========================================================
+
 .acceso-link {
   display: block;
   text-decoration: none;
+  border-radius: 12px;
+
+  // Color predeterminado
+  --card-accent: var(--primary, #6B21A8);
 
   &:hover,
   &:focus-visible {
     text-decoration: none;
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--card-accent);
+    outline-offset: 4px;
+  }
 }
+
+// ==========================================================
+// 3. COLORES SEGÚN EL TIPO DE USUARIO
+// ==========================================================
+
+// Registro
+.acceso-link[href*="registro"] {
+  --card-accent: var(--role-registro, #6B21A8);
+}
+
+// Administradores
+.acceso-link[href*="administrador"] {
+  --card-accent: var(--role-admin, #A36C00);
+}
+
+// Maestros
+.acceso-link[href*="maestros"] {
+  --card-accent: var(--role-maestro, #B000A9);
+}
+
+// Alumnos
+.acceso-link[href*="alumnos"] {
+  --card-accent: var(--role-alumno, #007D6B);
+}
+
+// ==========================================================
+// 4. DISEÑO PRINCIPAL DE LAS TARJETAS
+// ==========================================================
 
 .acceso-card {
+  position: relative;
+
   height: 100%;
-  padding: 1rem;
-  background: var(--table-bg, #fff);
+  min-height: 220px;
+
+  padding: 1.25rem;
+
+  background: var(--home-card-bg, #FAF8FF);
   color: var(--text-main, #231F20);
-  transition: transform 0.15s, box-shadow 0.15s;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--card-accent) 45%,
+    transparent
+  );
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 4px 12px rgba(32, 16, 68, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  // Línea superior de identidad visual
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: 12px;
+    left: 16px;
+    right: 16px;
+
+    height: 4px;
+
+    background: var(--card-accent);
+    border-radius: 8px;
+
+    transition: box-shadow 0.3s ease;
+  }
 }
 
-.acceso-link:hover .acceso-card,
-.acceso-link:focus-visible .acceso-card {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+// ==========================================================
+// 5. CONTENIDO DE LAS TARJETAS
+// ==========================================================
+
+.acceso-card mat-card-content {
+  padding: 16px 8px 8px;
 }
+
+// ==========================================================
+// 6. ICONOS
+// ==========================================================
 
 .acceso-icono {
+  display: block;
+
   width: 48px;
   height: 48px;
-  margin-bottom: 0.5rem;
+
   font-size: 48px;
-  color: var(--primary, #1976d2);
+  line-height: 48px;
+
+  margin-bottom: 0.75rem;
+
+  color: var(--card-accent);
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
 }
 
+// ==========================================================
+// 7. TÍTULOS
+// ==========================================================
+
 .acceso-titulo {
+  margin-bottom: 0.5rem;
+
   font-family: Nexa-Bold;
   font-size: 1.25rem;
+  font-weight: bold;
+
+  color: var(--card-accent);
+
+  overflow-wrap: anywhere;
 }
+
+// ==========================================================
+// 8. DESCRIPCIONES
+// ==========================================================
 
 .acceso-descripcion {
   font-family: Nexa;
   font-size: 0.95rem;
+  line-height: 1.5;
+
+  color: var(--home-card-text, #524563);
+}
+
+// ==========================================================
+// 9. EFECTOS NEÓN AL PASAR EL CURSOR
+// ==========================================================
+
+.acceso-link:hover .acceso-card,
+.acceso-link:focus-visible .acceso-card {
+
+  // Elevación
+  transform: translateY(-5px);
+
+  border-color: var(--card-accent);
+
+  // Resplandor del color correspondiente
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.12),
+    0 0 18px color-mix(
+      in srgb,
+      var(--card-accent) 35%,
+      transparent
+    );
+
+  // Iluminación de la línea superior
+  &::before {
+    box-shadow:
+      0 0 8px var(--card-accent);
+  }
+
+  // Ampliación suave del icono
+  .acceso-icono {
+    transform: scale(1.08);
+
+    filter:
+      drop-shadow(0 0 1px currentColor);
+  }
+}
+
+// ==========================================================
+// 10. DISEÑO RESPONSIVO
+// ==========================================================
+
+@media (max-width: 600px) {
+
+  .accesos-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .acceso-card {
+    min-height: 180px;
+    padding: 1rem;
+  }
+
+  .acceso-icono {
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+}
+
+// ==========================================================
+// 11. ACCESIBILIDAD
+// ==========================================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .acceso-card,
+  .acceso-card::before,
+  .acceso-icono {
+    transition: none;
+  }
+
+  .acceso-link:hover .acceso-card,
+  .acceso-link:focus-visible .acceso-card {
+    transform: none;
+  }
+
+  .acceso-link:hover .acceso-icono,
+  .acceso-link:focus-visible .acceso-icono {
+    transform: none;
+  }
+
 }

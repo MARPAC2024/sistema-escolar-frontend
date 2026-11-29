@@ -1,13 +1,108 @@
+/* ==========================================================
+   SISTEMA ESCOLAR
+   Componente: Sidebar
+   Identidad visual: Neón
+   ========================================================== */
+
+// ==========================================================
+// 1. VARIABLES DE IDENTIDAD VISUAL
+// ==========================================================
+
+$neon-cyan: #00E5FF;
+$neon-purple: #7928FF;
+$neon-violet: #6B21A8;
+$neon-magenta: #D000C8;
+$neon-yellow: #FFE500;
+$neon-green: #00FFD0;
+$neon-red: #FF4567;
+
+// ==========================================================
+// 2. ANIMACIONES NEÓN
+// ==========================================================
+
+// Efecto de respiración del borde lateral
+@keyframes neonSidebarPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+
+    box-shadow:
+      0 0 6px rgba(121, 40, 255, 0.4),
+      0 0 12px rgba(208, 0, 200, 0.2);
+  }
+
+  50% {
+    opacity: 1;
+
+    box-shadow:
+      0 0 10px rgba(0, 229, 255, 0.6),
+      0 0 20px rgba(208, 0, 200, 0.4);
+  }
+}
+
+// ==========================================================
+// 3. CONTENEDOR PRINCIPAL
+// ==========================================================
+
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 101;
+
   width: 220px;
   padding: 72px 12px 20px;
-  background: var(--sidebar-bg);
-  color: #e4ecfa;
-  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.1);
+  // background: var(--sidebar-bg);
+
+  ///////
+  // Neón
+  background: linear-gradient(
+    135deg,
+    #08051D 0%,
+    #201044 50%,
+    #480B60 100%
+  );
+
+  // color: #e4ecfa;
+  color: #F5F7FF;
+
+  // box-shadow: 2px 0 16px rgba(0, 0, 0, 0.1);
+
+  border: none;
+
+  border-left: //3px solid #D000C8;
+               4px solid #7928FF;
+  box-shadow:
+    3px 0 12px rgba(121, 40, 255, 0.25),
+    5px 0 20px rgba(208, 0, 200, 0.15);
+
+  // Borde lateral con degradado neón
+  &::after {
+    content: '';
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background: linear-gradient(
+      180deg,
+      $neon-cyan 0%,
+      $neon-purple 50%,
+      $neon-magenta 100%
+    );
+
+    pointer-events: none;
+
+    animation: neonSidebarPulse
+      3s ease-in-out infinite;
+  }
 }
+
+// ==========================================================
+// 4. NAVEGACIÓN
+// ==========================================================
 
 nav {
   display: flex;
@@ -22,56 +117,253 @@ nav {
   list-style: none;
 }
 
+// ==========================================================
+// 5. OPCIONES DEL MENÚ
+// ==========================================================
+
 .sidebar-list a {
   display: flex;
   align-items: center;
   gap: 12px;
+
   margin-bottom: 6px;
   padding: 14px 16px;
+
   border-radius: 8px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+
   color: inherit;
   text-decoration: none;
-  transition: background 0.18s;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.sidebar-list a:hover,
-.sidebar-list a.active {
-  background: #30507a;
-  color: #fff;
+// ==========================================================
+// 6. EFECTO HOVER
+// ==========================================================
+
+.sidebar-list a:hover {
+  background: rgba(107, 33, 168, 0.35);
+
+  color: #FFFFFF;
+
+  border-color: rgba(0, 229, 255, 0.45);
+
+  box-shadow:
+    0 0 8px rgba(0, 229, 255, 0.25),
+    inset 0 0 8px rgba(121, 40, 255, 0.15);
+
+  transform: translateX(3px);
 }
+
+// ==========================================================
+// 7. OPCIÓN SELECCIONADA
+// ==========================================================
+
+.sidebar-list a.active {
+  background: linear-gradient(
+    90deg,
+    #6B21A8 0%,
+    #480B60 100%
+  );
+
+  color: #FFFFFF;
+
+  border: 1px solid $neon-magenta;
+  border-left: 3px solid $neon-cyan;
+
+  box-shadow:
+    0 0 8px rgba(208, 0, 200, 0.45),
+    inset 0 0 10px rgba(121, 40, 255, 0.2);
+}
+
+.sidebar-list a:focus-visible {
+  outline: 2px solid $neon-cyan;
+  outline-offset: 2px;
+}
+
+// ==========================================================
+// 8. COLORES NEÓN DE LOS ICONOS
+// ==========================================================
+
+// Inicio
+.sidebar-list a[href="/home"],
+.sidebar-list a[href="/inicio"] {
+  i,
+  mat-icon,
+  svg {
+    color: $neon-cyan;
+  }
+}
+
+// Registro
+.sidebar-list a[href="/registro"] {
+  i,
+  mat-icon,
+  svg {
+    // color: #A855F7;
+    // Neón: color de la opción de registro
+    color: #B57AFF;
+  }
+}
+
+// Administradores
+.sidebar-list a[href="/administrador"] {
+  i,
+  mat-icon,
+  svg {
+    color: $neon-yellow;
+  }
+}
+
+// Maestros
+.sidebar-list a[href="/maestros"] {
+  i,
+  mat-icon,
+  svg {
+    color: $neon-magenta;
+  }
+}
+
+// Alumnos
+.sidebar-list a[href="/alumnos"] {
+  i,
+  mat-icon,
+  svg {
+    color: $neon-green;
+  }
+}
+
+// Tamaño y resplandor neón de los iconos
+.sidebar-list a {
+  i,
+  mat-icon,
+  svg {
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+
+    flex-shrink: 0;
+
+    filter: drop-shadow(0 0 1px currentColor);
+
+    transition: filter 0.3s ease;
+  }
+
+  &:hover,
+  &.active {
+    i,
+    mat-icon,
+    svg {
+      filter: drop-shadow(0 0 2px currentColor);
+    }
+  }
+}
+
+// ==========================================================
+// 9. BOTÓN CERRAR SESIÓN
+// ==========================================================
 
 .logout-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+
   width: 100%;
   padding: 14px;
-  border: 0;
+
+  border: 1px solid $neon-magenta;
   border-radius: 8px;
-  background: #223153;
-  color: #e4ecfa;
+
+  background: linear-gradient(
+    90deg,
+    #201044 0%,
+    #480B60 100%
+  );
+
+  color: #F5F7FF;
+
   cursor: pointer;
+
+  box-shadow:
+    0 0 8px rgba(208, 0, 200, 0.2);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  i,
+  mat-icon,
+  svg {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+
+    color: $neon-red;
+    filter: drop-shadow(0 0 1px currentColor);
+    flex-shrink: 0;
+  }
 }
 
 .logout-btn:hover {
-  background: #3e5a8d;
+  background: linear-gradient(
+    90deg,
+    #6B21A8,
+    #480B60
+  );
+
+  border-color: $neon-red;
+
+  box-shadow:
+    0 0 10px rgba(255, 69, 103, 0.4),
+    0 0 18px rgba(208, 0, 200, 0.25);
+
+  transform: translateY(-2px);
 }
+
+.logout-btn:focus-visible {
+  outline: 2px solid $neon-cyan;
+  outline-offset: 2px;
+}
+
+// ==========================================================
+// 10. OVERLAY
+// ==========================================================
 
 .sidebar-overlay {
   position: fixed;
   inset: 0;
   z-index: 100;
+
   background: rgba(0, 0, 0, 0.35);
+
   opacity: 0;
   pointer-events: none;
+
   transition: opacity 0.2s;
 }
+
+// ==========================================================
+// 11. DISEÑO RESPONSIVO
+// ==========================================================
 
 @media (max-width: 992px) {
   .sidebar {
     z-index: 120;
+
     width: min(320px, 85vw);
+
     transform: translateX(-100%);
     transition: transform 0.25s ease;
   }
@@ -83,5 +375,33 @@ nav {
   .sidebar-overlay.mobile-open {
     opacity: 1;
     pointer-events: auto;
+  }
+}
+
+// ==========================================================
+// 12. ACCESIBILIDAD
+// ==========================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-list a,
+  .logout-btn,
+  .sidebar-overlay {
+    transition: none;
+  }
+
+  .sidebar::after {
+    animation: none;
+  }
+
+  .sidebar-list a:hover,
+  .logout-btn:hover {
+    transform: none;
+  }
+
+  .sidebar-list a i,
+  .sidebar-list a mat-icon,
+  .sidebar-list a svg {
+    transition: none;
   }
 }
