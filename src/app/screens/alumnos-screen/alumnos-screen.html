@@ -15,13 +15,13 @@
     } @else if (dataSource.data.length > 0) {
 
       <!-- Buscador de alumnos -->
-      <mat-form-field appearance="outline" class="w-100">
-        <mat-label>Buscar alumno</mat-label>
+      <mat-form-field appearance="outline" class="w-100 search-field">
+        <mat-label>Buscar alumno por nombre o apellido</mat-label>
 
         <input
           matInput
-          (input)="aplicarFiltro($event)"
-          placeholder="Escribe un nombre o apellido">
+          aria-label="Buscar alumno por nombre o apellido"
+          (input)="aplicarFiltro($event)">
 
         <mat-icon matSuffix>search</mat-icon>
       </mat-form-field>

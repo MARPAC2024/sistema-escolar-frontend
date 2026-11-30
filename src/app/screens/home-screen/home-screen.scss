@@ -80,11 +80,15 @@
   background: var(--home-card-bg, #FAF8FF);
   color: var(--text-main, #231F20);
 
+<<<<<<< Updated upstream
   border: 1px solid color-mix(
     in srgb,
     var(--card-accent) 45%,
     transparent
   );
+=======
+  border: 1px solid var(--card-accent);
+>>>>>>> Stashed changes
 
   border-radius: 12px;
 
@@ -190,6 +194,12 @@
   // Resplandor del color correspondiente
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.12),
+<<<<<<< Updated upstream
+=======
+    0 0 18px var(--card-accent);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.12),
+>>>>>>> Stashed changes
     0 0 18px color-mix(
       in srgb,
       var(--card-accent) 35%,
@@ -258,4 +268,48 @@
     transform: none;
   }
 
+<<<<<<< Updated upstream
+=======
+}
+
+// ==========================================================
+// 12. CONTADOR DE REGISTROS
+// ==========================================================
+
+/* Contenedor del contador */
+.acceso-contador {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-color, #e0e0e0);
+}
+
+/* Número de registros */
+.contador-numero {
+  font-family: Nexa-Bold;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--primary, #1976d2);
+}
+
+/* Texto descriptivo */
+.contador-etiqueta {
+  font-family: Nexa;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #777);
+}
+
+/* Estado de carga */
+.contador-cargando {
+  font-size: 0.9rem;
+  color: var(--text-secondary, #777);
+}
+
+/* Error de consulta */
+.contador-error {
+  font-size: 0.9rem;
+  color: #dc3545;
+>>>>>>> Stashed changes
 }

@@ -1,2 +1,53 @@
-/* Los estilos de la tabla son los mismos que en maestros-screen */
+/* Estilos compartidos de las tablas */
 @use '../../shared/styles/listado';
+
+// ==========================================================
+// ADAPTACIÓN DE BOOTSTRAP AL ESTILO DE ANGULAR MATERIAL
+// ==========================================================
+
+.table {
+  width: 100%;
+  margin-bottom: 0 !important;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border: none;
+
+  --bs-table-bg: var(--table-bg, #FFFFFF);
+  --bs-table-color: var(--text-main, #222222);
+  --bs-table-striped-bg: transparent;
+  --bs-table-accent-bg: transparent;
+  --bs-table-border-color: transparent;
+
+  // Encabezados
+  thead th {
+    padding: 12px 16px;
+    font-family: Nexa-Bold, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    vertical-align: middle;
+
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  // Registros
+  tbody td {
+    padding: 12px 16px;
+    font-family: Nexa, sans-serif;
+    font-size: 1rem;
+    vertical-align: middle;
+
+    background: var(--table-bg, #FFFFFF) !important;
+    color: var(--text-main, #222222) !important;
+
+    border: none !important;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.12) !important;
+
+    box-shadow: none !important;
+  }
+
+  // Evitar bordes adicionales de Bootstrap
+  tr {
+    border: none !important;
+  }
+}

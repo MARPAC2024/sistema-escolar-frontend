@@ -1,28 +1,57 @@
-/* Saludo y rol del usuario: se muestra en el Home y en las pantallas de listados */
+/* ==========================================================
+   SISTEMA ESCOLAR
+   Componente: Page Header
+   Identidad visual: Neón
+   ========================================================== */
+
+// Contenedor del saludo y rol del usuario
 .page-header {
   margin: 3rem 0;
 }
 
+// Saludo: Bienvenido + nombre del usuario
 .title-perfil {
   display: block;
   font-family: Nexa-Bold;
   font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.25rem);
   line-height: 1.15;
-  color: var(--text-main, #231F20);
+
+  color: #201044;
+
   text-align: center;
   text-transform: capitalize;
-  text-wrap: balance;
   overflow-wrap: anywhere;
+
+  transition: color 0.3s ease;
 }
 
-/* Separa el rol del saludo sin necesidad de <br> */
+// Rol: Administrador, Maestro o Alumno
 .title-perfil + .title-perfil {
   margin-top: 0.25rem;
   font-size: clamp(1.25rem, 1rem + 1.1vw, 1.875rem);
+
+  color: #6B21A8;
 }
 
+// Colores en modo oscuro
+:host-context([data-theme="dark"]) {
+  .title-perfil {
+    color: #F5F7FF;
+  }
+
+  .title-perfil + .title-perfil {
+    color: #B57AFF;
+  }
+}
+
+// Diseño responsivo
 @media (min-width: 576px) {
   .title-perfil {
     text-align: left;
   }
+}
+
+// Contenedor del componente
+:host {
+  display: block;
 }

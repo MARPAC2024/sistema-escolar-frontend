@@ -10,22 +10,57 @@
 
 .dashboard-layout {
   min-height: 100vh;
+<<<<<<< Updated upstream
   background: var(--background-main, #E8E2FF);
   /*
   // Fondo dinámico según el tema seleccionado
   background: var(
     --background-gradient,
     linear-gradient(
+=======
+  // background: var(--background-main, #E8E2FF);
+
+  // Fondo dinámico según el tema seleccionado
+  background: linear-gradient(
+>>>>>>> Stashed changes
       135deg,
       #DCEAFF 0%,
       #E8E2FF 50%,
       #ECD5F5 100%
+<<<<<<< Updated upstream
     )
   );
   */
   color: var(--text-main, #222222);
 }
 
+=======
+  );
+
+  color: var(--text-main, #222222);
+}
+
+// Modo claro
+:host-context([data-theme="light"]) .dashboard-layout {
+  background: linear-gradient(
+    135deg,
+    #DCEAFF 0%,
+    #E8E2FF 50%,
+    #ECD5F5 100%
+  );
+}
+
+// Modo oscuro
+:host-context([data-theme="dark"]) .dashboard-layout {
+  background: linear-gradient(
+    135deg,
+    #08051D 0%,
+    #201044 50%,
+    #480B60 100%
+  );
+}
+
+>>>>>>> Stashed changes
 // ==========================================================
 // 2. CUERPO DEL DASHBOARD
 // ==========================================================
@@ -33,6 +68,7 @@
 .dashboard-body {
   min-height: 100vh;
   padding-top: 56px;
+  background: transparent;
 }
 
 // ==========================================================
@@ -46,7 +82,11 @@
 
   // Permitir que se visualice el degradado principal
   background: transparent;
+<<<<<<< Updated upstream
   color: var(--text-main, #222222);
+=======
+  //////color: var(--text-main);
+>>>>>>> Stashed changes
 }
 
 // ==========================================================
@@ -59,3 +99,17 @@
     padding: 16px;
   }
 }
+<<<<<<< Updated upstream
+=======
+
+// ==========================================================
+// 4. DISEÑO RESPONSIVO
+// ==========================================================
+
+@media (max-width: 992px) {
+  .dashboard-content {
+    margin-left: 0;
+    padding: 16px;
+  }
+}
+>>>>>>> Stashed changes
