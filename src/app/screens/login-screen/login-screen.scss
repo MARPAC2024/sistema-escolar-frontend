@@ -749,3 +749,428 @@ select {
   }
 }
 ///////////////////////////////////////
+
+
+
+
+
+
+/* ==========================================================
+   SISTEMA ESCOLAR - BUAP
+   Mascota interactiva: Lobito Neón
+   ========================================================== */
+
+// ==========================================================
+// 1. CONTENEDOR DEL LOGIN
+// ==========================================================
+
+.login-new {
+  // Espacio superior para la mascota
+  padding-top: 180px;
+}
+
+.login-container {
+  position: relative;
+
+  // Permitir que el lobito sobresalga
+  overflow: visible;
+}
+
+// Conservar las esquinas del panel izquierdo
+.login-form-section {
+  border-radius: 24px 0 0 24px;
+}
+
+// ==========================================================
+// 2. POSICIÓN DEL LOBITO
+// ==========================================================
+
+.login-wolf {
+  position: absolute;
+
+  // Colocar encima del formulario izquierdo
+  bottom: calc(100% - 18px);
+  left: 25%;
+
+  width: 220px;
+
+  z-index: 30;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+
+  // Evitar selección accidental
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wolf-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  overflow: visible;
+
+  // Resplandor neón
+  filter:
+    drop-shadow(0 0 5px rgba(0, 229, 255, 0.5))
+    drop-shadow(0 0 10px rgba(121, 40, 255, 0.6));
+
+  animation: wolf-neon-glow 4s ease-in-out infinite;
+}
+
+// ==========================================================
+// 3. RESPIRACIÓN NATURAL
+// ==========================================================
+
+.wolf-body,
+.wolf-head {
+  transform-box: view-box;
+  transform-origin: 140px 205px;
+
+  animation: wolf-breathing 4s ease-in-out infinite;
+}
+
+@keyframes wolf-breathing {
+
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.015, 1.025);
+  }
+}
+
+// ==========================================================
+// 4. RESPIRACIÓN DEL RESPLANDOR NEÓN
+// ==========================================================
+
+@keyframes wolf-neon-glow {
+
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 3px #7928FF)
+      drop-shadow(0 0 7px rgba(0, 229, 255, 0.45));
+  }
+
+  50% {
+    filter:
+      drop-shadow(0 0 5px #00E5FF)
+      drop-shadow(0 0 12px rgba(208, 0, 200, 0.65));
+  }
+}
+
+// ==========================================================
+// 5. PARPADEO DE LOS OJOS
+// ==========================================================
+
+.wolf-eyes {
+  transform-box: view-box;
+  transform-origin: 140px 113px;
+
+  animation: wolf-blink 5s infinite;
+}
+
+@keyframes wolf-blink {
+
+  0%, 43%, 47%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+
+  45%, 94% {
+    transform: scaleY(0.06);
+  }
+}
+
+.wolf-closed-eyes {
+  opacity: 0;
+
+  transition: opacity 0.2s ease;
+}
+
+// ==========================================================
+// 6. MOVIMIENTO DE LAS PUPILAS
+// ==========================================================
+
+.wolf-pupils {
+  transition: transform 0.18s ease;
+}
+
+// ==========================================================
+// 7. MOVIMIENTO DE LAS OREJAS
+// ==========================================================
+
+.wolf-ear {
+  transform-box: view-box;
+}
+
+.wolf-ear-left {
+  transform-origin: 75px 95px;
+
+  animation: wolf-ear-left-move 7s ease-in-out infinite;
+}
+
+.wolf-ear-right {
+  transform-origin: 205px 95px;
+
+  animation: wolf-ear-right-move 7s ease-in-out infinite;
+}
+
+@keyframes wolf-ear-left-move {
+
+  0%, 70%, 80%, 100% {
+    transform: rotate(0deg);
+  }
+
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes wolf-ear-right-move {
+
+  0%, 80%, 90%, 100% {
+    transform: rotate(0deg);
+  }
+
+  85% {
+    transform: rotate(5deg);
+  }
+}
+
+// ==========================================================
+// 8. PATITAS: POSICIÓN ORIGINAL
+// ==========================================================
+
+.wolf-paw {
+  transform-box: view-box;
+
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wolf-paw-left {
+  transform-origin: 67px 179px;
+
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.wolf-paw-right {
+  transform-origin: 213px 179px;
+
+  transform: translate(0, 0) rotate(0deg);
+}
+
+// ==========================================================
+// 9. CUANDO SE SELECCIONA EL CORREO
+// ==========================================================
+
+.login-wolf.email-active {
+
+  .wolf-head {
+    animation: none;
+
+    transform: rotate(2deg);
+  }
+
+  .wolf-ear-left {
+    animation-duration: 4s;
+  }
+
+  .wolf-ear-right {
+    animation-duration: 4s;
+  }
+}
+
+// ==========================================================
+// 10. CONTRASEÑA OCULTA: TAPAR LOS OJOS
+// ==========================================================
+
+.login-wolf.password-active {
+
+  // Patita izquierda sobre el ojo izquierdo
+  .wolf-paw-left {
+    transform:
+      translate(32px, -66px)
+      rotate(-12deg)
+      scale(1.1);
+  }
+
+  // Patita derecha sobre el ojo derecho
+  .wolf-paw-right {
+    transform:
+      translate(-32px, -66px)
+      rotate(12deg)
+      scale(1.1);
+  }
+
+  // Detener el parpadeo
+  .wolf-eyes {
+    animation: none;
+
+    opacity: 0;
+  }
+
+  // Mostrar los ojos cerrados
+  .wolf-closed-eyes {
+    opacity: 1;
+  }
+
+  // Mantener estable la cabeza
+  .wolf-head {
+    animation: none;
+
+    transform: none;
+  }
+
+  // Movimiento de las orejas
+  .wolf-ear-left {
+    animation: none;
+
+    transform: rotate(-5deg);
+  }
+
+  .wolf-ear-right {
+    animation: none;
+
+    transform: rotate(5deg);
+  }
+}
+
+// ==========================================================
+// 11. CONTRASEÑA VISIBLE: ASOMARSE CON UN OJITO
+// ==========================================================
+
+.login-wolf.password-visible {
+
+  // Mantener cubierta una parte del rostro
+  .wolf-paw-left {
+    transform:
+      translate(32px, -66px)
+      rotate(-12deg)
+      scale(1.1);
+  }
+
+  // Bajar ligeramente la otra patita
+  .wolf-paw-right {
+    transform:
+      translate(-10px, -20px)
+      rotate(15deg);
+  }
+
+  // Mostrar los ojos
+  .wolf-eyes {
+    animation: none;
+
+    transform: scaleY(1);
+
+    opacity: 1;
+  }
+
+  .wolf-closed-eyes {
+    opacity: 0;
+  }
+
+  .wolf-head {
+    animation: none;
+
+    transform: none;
+  }
+
+  .wolf-ear-right {
+    animation-duration: 2.5s;
+  }
+}
+
+// ==========================================================
+// 12. DISEÑO RESPONSIVO: TABLETAS
+// ==========================================================
+
+@media (max-width: 900px) {
+
+  .login-new {
+    padding-top: 160px;
+  }
+
+  .login-wolf {
+    width: 190px;
+
+    bottom: calc(100% - 16px);
+  }
+}
+
+// ==========================================================
+// 13. DISEÑO RESPONSIVO: MÓVILES
+// ==========================================================
+
+@media (max-width: 700px) {
+
+  .login-new {
+    padding-top: 140px;
+  }
+
+  .login-container {
+    min-height: calc(100vh - 140px);
+    min-height: calc(100dvh - 140px);
+  }
+
+  .login-wolf {
+    left: 50%;
+
+    width: 170px;
+
+    bottom: calc(100% - 14px);
+  }
+
+  .login-form-section {
+    border-radius: 0;
+  }
+}
+
+// ==========================================================
+// 14. PANTALLAS PEQUEÑAS
+// ==========================================================
+
+@media (max-width: 400px) {
+
+  .login-new {
+    padding-top: 120px;
+  }
+
+  .login-container {
+    min-height: calc(100vh - 120px);
+    min-height: calc(100dvh - 120px);
+  }
+
+  .login-wolf {
+    width: 145px;
+
+    bottom: calc(100% - 12px);
+  }
+}
+
+// ==========================================================
+// 15. ACCESIBILIDAD
+// ==========================================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wolf-svg,
+  .wolf-body,
+  .wolf-head,
+  .wolf-eyes,
+  .wolf-ear-left,
+  .wolf-ear-right {
+
+    animation: none !important;
+  }
+
+  .wolf-paw,
+  .wolf-pupils,
+  .wolf-closed-eyes {
+
+    transition: none !important;
+  }
+}

@@ -1,5 +1,398 @@
 <section class="login-new">
   <div class="login-container">
+
+
+    <!-- =====================================================
+        MASCOTA ANIMADA: LOBITO NEÓN
+        ===================================================== -->
+
+    <div
+      class="login-wolf"
+      [class.password-active]="passwordFocused && typeInput === 'password'"
+      [class.password-visible]="passwordFocused && typeInput === 'text'"
+      [class.email-active]="emailFocused"
+      aria-hidden="true">
+
+      <svg
+        class="wolf-svg"
+        viewBox="0 0 280 225"
+        xmlns="http://www.w3.org/2000/svg">
+
+        <!-- ==========================================
+            1. COLORES Y DEGRADADOS
+            ========================================== -->
+
+        <defs>
+
+          <!-- Pelaje multicolor -->
+          <linearGradient id="wolfFur"
+            x1="0" y1="0" x2="1" y2="1">
+
+            <stop offset="0%" stop-color="#00E5FF"/>
+            <stop offset="45%" stop-color="#2852DB"/>
+            <stop offset="75%" stop-color="#7928FF"/>
+            <stop offset="100%" stop-color="#D000C8"/>
+
+          </linearGradient>
+
+          <!-- Interior de las orejas -->
+          <linearGradient id="wolfInner"
+            x1="0" y1="0" x2="0" y2="1">
+
+            <stop offset="0%" stop-color="#FF30DB"/>
+            <stop offset="100%" stop-color="#482089"/>
+
+          </linearGradient>
+
+          <!-- Pelaje blanco -->
+          <linearGradient id="wolfCheek"
+            x1="0" y1="0" x2="0" y2="1">
+
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#70EAFF"/>
+
+          </linearGradient>
+
+          <!-- Sudadera -->
+          <linearGradient id="wolfHood">
+
+            <stop offset="0%" stop-color="#201044"/>
+            <stop offset="100%" stop-color="#402076"/>
+
+          </linearGradient>
+
+        </defs>
+
+        <!-- ==========================================
+            2. CUERPO Y SUDADERA
+            ========================================== -->
+
+        <g class="wolf-body">
+
+          <path
+            d="M65 221 Q62 165 104 151
+              H176 Q218 165 215 221Z"
+            fill="url(#wolfHood)"
+            stroke="#A242F0"
+            stroke-width="3"/>
+
+          <!-- Cuello de la sudadera -->
+          <path
+            d="M78 191 L140 220 L202 191
+              L179 160 H100Z"
+            fill="#111431"
+            stroke="#00CDE9"
+            stroke-width="2"/>
+
+          <!-- Cordones -->
+          <path
+            d="M108 188 V217
+              M172 188 V217"
+            stroke="#00E5FF"
+            stroke-width="3"
+            stroke-linecap="round"/>
+
+        </g>
+
+        <!-- ==========================================
+            3. CABEZA DEL LOBITO
+            ========================================== -->
+
+        <g class="wolf-head">
+
+          <!-- Oreja izquierda -->
+          <g class="wolf-ear wolf-ear-left">
+
+            <path
+              d="M52 107 Q30 65 47 16
+                Q50 8 57 17 L107 62Z"
+              fill="url(#wolfFur)"
+              stroke="#141033"
+              stroke-width="5"
+              stroke-linejoin="round"/>
+
+            <path
+              d="M58 30 L96 72 L61 88
+                Q48 60 58 30Z"
+              fill="url(#wolfInner)"/>
+
+          </g>
+
+          <!-- Oreja derecha -->
+          <g class="wolf-ear wolf-ear-right">
+
+            <path
+              d="M173 62 L223 17
+                Q230 8 233 16
+                Q250 65 228 107Z"
+              fill="url(#wolfFur)"
+              stroke="#141033"
+              stroke-width="5"
+              stroke-linejoin="round"/>
+
+            <path
+              d="M222 30 L184 72 L219 88
+                Q232 60 222 30Z"
+              fill="url(#wolfInner)"/>
+
+          </g>
+
+          <!-- Silueta del rostro -->
+          <path
+            d="M140 42
+              Q85 36 54 89
+              L33 125 L56 121
+              L30 153 L63 151
+              L51 176 L91 173
+              L109 196 L140 203
+              L171 196 L189 173
+              L229 176 L217 151
+              L250 153 L224 121
+              L247 125 L226 89
+              Q195 36 140 42Z"
+            fill="url(#wolfFur)"
+            stroke="#17103B"
+            stroke-width="4"
+            stroke-linejoin="round"/>
+
+          <!-- Mechón central -->
+          <path
+            d="M140 45 L120 82
+              L140 102 L160 82Z"
+            fill="#171447"/>
+
+          <!-- Mejilla izquierda -->
+          <path
+            d="M55 120
+              Q80 93 112 114
+              L130 147
+              Q92 126 62 151
+              L75 136 L49 143Z"
+            fill="url(#wolfCheek)"/>
+
+          <!-- Mejilla derecha -->
+          <path
+            d="M225 120
+              Q200 93 168 114
+              L150 147
+              Q188 126 218 151
+              L205 136 L231 143Z"
+            fill="url(#wolfCheek)"/>
+
+          <!-- Cejas -->
+          <path
+            d="M68 96 Q94 71 117 99
+              M212 96 Q186 71 163 99"
+            stroke="#A1EFFF"
+            stroke-width="9"
+            fill="none"
+            stroke-linecap="round"/>
+
+          <!-- ========================================
+              4. OJOS Y PUPILAS
+              ======================================== -->
+
+          <g class="wolf-eyes">
+
+            <!-- Ojo izquierdo -->
+            <ellipse
+              cx="99" cy="113"
+              rx="23" ry="27"
+              fill="#F9FAFF"
+              stroke="#171033"
+              stroke-width="4"/>
+
+            <!-- Ojo derecho -->
+            <ellipse
+              cx="181" cy="113"
+              rx="23" ry="27"
+              fill="#F9FAFF"
+              stroke="#171033"
+              stroke-width="4"/>
+
+            <!-- Pupilas móviles -->
+            <g
+              class="wolf-pupils"
+              [attr.transform]="
+                'translate(' + eyePosition + ' ' +
+                (emailFocused ? 3 : 0) + ')'
+              ">
+
+              <!-- Iris amarillos -->
+              <ellipse
+                cx="102" cy="115"
+                rx="12" ry="17"
+                fill="#FFCE18"/>
+
+              <ellipse
+                cx="178" cy="115"
+                rx="12" ry="17"
+                fill="#FFCE18"/>
+
+              <!-- Pupilas oscuras -->
+              <ellipse
+                cx="102" cy="116"
+                rx="7" ry="12"
+                fill="#12102E"/>
+
+              <ellipse
+                cx="178" cy="116"
+                rx="7" ry="12"
+                fill="#12102E"/>
+
+              <!-- Reflejos -->
+              <circle
+                cx="99" cy="109"
+                r="4" fill="#FFFFFF"/>
+
+              <circle
+                cx="175" cy="109"
+                r="4" fill="#FFFFFF"/>
+
+            </g>
+
+          </g>
+
+          <!-- Ojos cerrados -->
+          <g
+            class="wolf-closed-eyes"
+            fill="none"
+            stroke="#171033"
+            stroke-width="4"
+            stroke-linecap="round">
+
+            <path d="M80 113 Q99 125 118 113"/>
+            <path d="M162 113 Q181 125 200 113"/>
+
+          </g>
+
+          <!-- ========================================
+              5. HOCICO Y NARIZ
+              ======================================== -->
+
+          <path
+            d="M140 111
+              Q124 132 112 147
+              Q94 170 117 179
+              Q140 197 163 179
+              Q186 170 168 147Z"
+            fill="url(#wolfCheek)"/>
+
+          <!-- Nariz -->
+          <path
+            d="M124 149 Q140 142 156 149
+              Q164 157 140 167
+              Q116 157 124 149Z"
+            fill="#101735"
+            stroke="#4672C9"
+            stroke-width="2"/>
+
+          <!-- Brillo de la nariz -->
+          <path
+            d="M131 150 Q140 146 149 150"
+            stroke="#00E5FF"
+            stroke-width="2"
+            stroke-linecap="round"
+            fill="none"/>
+
+          <!-- Sonrisa -->
+          <path
+            d="M140 166 V174
+              Q128 183 117 175
+              M140 174 Q152 183 163 175"
+            fill="none"
+            stroke="#1C1743"
+            stroke-width="3"
+            stroke-linecap="round"/>
+
+        </g>
+
+        <!-- ==========================================
+            6. PATITA IZQUIERDA
+
+            Se dibuja después de la cabeza para
+            que pueda cubrir correctamente el ojo.
+            ========================================== -->
+
+        <g class="wolf-paw wolf-paw-left">
+
+          <!-- Manga -->
+          <path
+            d="M64 204
+              Q35 202 36 169
+              Q38 151 53 153
+              Q72 151 79 176
+              L94 208Z"
+            fill="#382078"
+            stroke="#00CDE9"
+            stroke-width="3"/>
+
+          <!-- Patita -->
+          <rect
+            x="41" y="157"
+            width="52" height="45"
+            rx="18"
+            fill="url(#wolfCheek)"
+            stroke="#224489"
+            stroke-width="2.5"/>
+
+          <!-- Dedos -->
+          <path
+            d="M54 161 V177
+              M67 159 V177
+              M80 163 V177"
+            stroke="#7495CB"
+            stroke-width="2"
+            stroke-linecap="round"/>
+
+        </g>
+
+        <!-- ==========================================
+            7. PATITA DERECHA
+            ========================================== -->
+
+        <g class="wolf-paw wolf-paw-right">
+
+          <!-- Manga -->
+          <path
+            d="M216 204
+              Q245 202 244 169
+              Q242 151 227 153
+              Q208 151 201 176
+              L186 208Z"
+            fill="#382078"
+            stroke="#E028EA"
+            stroke-width="3"/>
+
+          <!-- Patita -->
+          <rect
+            x="187" y="157"
+            width="52" height="45"
+            rx="18"
+            fill="url(#wolfCheek)"
+            stroke="#224489"
+            stroke-width="2.5"/>
+
+          <!-- Dedos -->
+          <path
+            d="M200 163 V177
+              M213 159 V177
+              M226 161 V177"
+            stroke="#7495CB"
+            stroke-width="2"
+            stroke-linecap="round"/>
+
+        </g>
+
+      </svg>
+
+    </div>
+
+    <!-- ==========================================
+        FIN DE LA MASCOTA ANIMADA
+        ========================================== -->
+
+
     <!-- Sección izquierda: Formulario de inicio de sesión -->
     <div class="login-form-section">
       <!-- Identidad institucional -->
@@ -25,7 +418,9 @@
       <form (ngSubmit)="login()" class="login-form" #form="ngForm">
         <!-- Campo: Correo electrónico -->
         <div class="form-group">
+
           <label for="email">Correo electrónico</label>
+
           <input
             type="email"
             id="email"
@@ -34,18 +429,29 @@
             placeholder="nombre@correo.com"
             autocomplete="username"
             [(ngModel)]="username"
+
+            (focus)="onEmailFocus()"
+            (blur)="onEmailBlur()"
+            (ngModelChange)="updateWolfEyes()"
           />
 
           @if (errors.username) {
-            <div class="invalid-feedback d-block">{{ errors.username }}</div>
+            <div class="invalid-feedback d-block">
+              {{ errors.username }}
+            </div>
           }
+
         </div>
 
         <!-- Campo: Contraseña -->
         <div class="form-group">
+
           <label for="password">Contraseña</label>
 
-          <div class="password-container">
+          <div
+            class="password-container"
+            (focusout)="onPasswordBlur($event)">
+
             <input
               [type]="typeInput"
               id="password"
@@ -54,6 +460,8 @@
               placeholder="Mínimo 8 caracteres"
               autocomplete="current-password"
               [(ngModel)]="password"
+
+              (focus)="onPasswordFocus()"
             />
 
             <!-- Mostrar y ocultar contraseña -->
@@ -61,24 +469,35 @@
               type="button"
               class="show-password"
               title="Mostrar u ocultar contraseña"
+
+              (focus)="onPasswordFocus()"
               (click)="showPassword()"
+
               [attr.aria-label]="
-                typeInput === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña'
+                typeInput === 'password'
+                  ? 'Mostrar contraseña'
+                  : 'Ocultar contraseña'
               "
-              [attr.aria-pressed]="typeInput === 'text'"
-            >
+
+              [attr.aria-pressed]="typeInput === 'text'">
+
               <i
                 class="bi"
                 [class.bi-eye-fill]="typeInput === 'password'"
                 [class.bi-eye-slash-fill]="typeInput === 'text'"
-                aria-hidden="true"
-              ></i>
+                aria-hidden="true">
+              </i>
+
             </button>
+
           </div>
 
           @if (errors.password) {
-            <div class="invalid-feedback d-block">{{ errors.password }}</div>
+            <div class="invalid-feedback d-block">
+              {{ errors.password }}
+            </div>
           }
+
         </div>
 
         <!-- Recuperación de contraseña -->
