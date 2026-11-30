@@ -1,15 +1,22 @@
 @use "sass:color";
 
-/* Puedes cambiar 'indigo-pink' por 'deeppurple-amber', 'pink-bluegrey' o 'purple-green' */
+// Puedes cambiar 'indigo-pink' por 'deeppurple-amber', 'pink-bluegrey' o 'purple-green'
 @import '@angular/material/prebuilt-themes/indigo-pink.css';
 
-/* Opcional: Esto asegura que tu app tome el 100% de la pantalla y quite los márgenes por defecto */
+// Opcional: Esto asegura que tu app tome el 100% de la pantalla y quite los márgenes por defecto
 html, body { height: 100%; }
 
 // ==========================================
 // PALETTE SUPPORT FOR ALL MODULES
 // ==========================================
-.dashboard-content,
+
+// Fondo general del Dashboard
+.dashboard-content {
+  background: transparent;
+  color: var(--text-main, #222222);
+}
+
+// Fondo independiente de las tablas
 .table-responsive,
 table,
 .mat-elevation-z8,
@@ -25,8 +32,16 @@ th {
 }
 
 // DARK PALETTE VARIABLES (Elegant)
+/*
 [data-theme="dark"] {
-  --background-main: #181a1b; /* Variable para el fondo general */
+  --background-main: #181a1b; // Variable para el fondo general
+  --background-gradient: linear-gradient(
+    135deg,
+    #08051D 0%,
+    #201044 50%,
+    #480B60 100%
+  );
+
   --table-bg: #1a181b;
   --table-header-bg: #222326;
   --table-header-border: #2c2d2f;
@@ -39,11 +54,131 @@ th {
   --danger: #e57373;
   --success: #81c784;
   --accent: #757575;
+
+  // Neón: colores de las opciones de usuarios
+  --role-registro: #B57AFF;
+  --role-admin: #FFE500;
+  --role-maestro: #FF40DF;
+  --role-alumno: #00FFD0;
+
+  --home-card-bg: #15102E;
+}
+*/
+// ==========================================================
+// NEÓN: BUSCADOR EN MODO OSCURO
+// ==========================================================
+
+[data-theme="dark"] .search-field {
+
+  // Texto de la etiqueta
+  .mat-mdc-floating-label {
+    color: #D8C9EF !important;
+  }
+
+  // Texto ingresado por el usuario
+  .mat-mdc-input-element {
+    color: #FFFFFF !important;
+    caret-color: #00E5FF;
+  }
+
+  // Bordes del buscador
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: #7953AC !important;
+  }
+
+  // Borde al pasar el cursor
+  &:hover {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #B57AFF !important;
+    }
+  }
+
+  // Borde y etiqueta al seleccionar el buscador
+  &.mat-focused {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #00E5FF !important;
+    }
+
+    .mat-mdc-floating-label {
+      color: #00E5FF !important;
+    }
+  }
+
+  // Icono de búsqueda
+  mat-icon {
+    color: #00E5FF !important;
+  }
+}
+
+[data-theme="dark"] {
+  /*
+  --table-header-gradient: linear-gradient(
+    90deg,
+    #B83DF2 0%,
+    #8C35D9 50%,
+    #4B146F 100%
+  );
+  */
+  --table-header-gradient: linear-gradient(
+    90deg,
+    #6B21A8 0%,
+    #480B60 50%,
+    #201044 100%
+  );
+
+  // Degradado continuo en toda la fila
+  .table thead tr,
+  .mat-mdc-header-row {
+    background: var(--table-header-gradient) !important;
+  }
+
+  // Encabezados de Bootstrap y Angular Material
+  .table thead th,
+  .mat-mdc-header-cell {
+    background: transparent !important;
+    color: #FFFFFF !important;
+
+    font-family: 'Nexa-Bold', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+
+    padding: 12px 16px;
+    vertical-align: middle;
+
+    border: none !important;
+    box-shadow: none !important;
+
+    --bs-table-bg: transparent;
+  }
+
+  // Eliminar bordes verticales de Bootstrap
+  .table-bordered > :not(caption) > * > th {
+    border-width: 0 !important;
+  }
+
+  // Encabezado de Bienvenida
+  --welcome-title: #F5F7FF;
+  --welcome-role: #B57AFF;
 }
 
 // LIGHT PALETTE VARIABLES (Modern)
 [data-theme="light"] {
-  --background-main: #f5f5f5; /* Variable para el fondo general */
+  // --background-main: #f5f5f5; // Variable para el fondo general
+  --background-main: #E8E2FF;
+
+  --background-gradient: linear-gradient(
+    135deg,
+    #DCEAFF 0%,
+    #E8E2FF 50%,
+    #ECD5F5 100%
+  );
+
   --table-bg: #fff;
   --table-header-bg: #cfe2ff;
   --table-header-border: #231F20;
@@ -56,6 +191,18 @@ th {
   --danger: #ff5b5b;
   --success: #43a047;
   --accent: #7c4dff;
+
+  // Neón: colores de las opciones de usuarios
+  --role-registro: #6B21A8;
+  --role-admin: #A36C00;
+  --role-maestro: #B000A9;
+  --role-alumno: #008A76;
+
+  --home-card-bg: #FAF8FF;
+
+  // Encabezado de Bienvenida
+  --welcome-title: #201044;
+  --welcome-role: #6B21A8;
 }
 
 // ==========================================
@@ -128,8 +275,10 @@ $spacing-base: 8px;
 html {
   height: 100%;
   font-size: $font-size-base;
-  /* Usamos variables dinámicas en lugar de estáticas */
-  background-color: var(--background-main, #f5f5f5);
+  // Usamos variables dinámicas en lugar de estáticas
+  // background-color: var(--background-main, #f5f5f5);
+  background: var(--background-main, #E8E2FF);
+
   color: var(--text-main, #222);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -138,8 +287,10 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: $font-main;
-  /* Usamos variables dinámicas */
-  background-color: var(--background-main, #f5f5f5);
+  // Usamos variables dinámicas
+  // background-color: var(--background-main, #f5f5f5);
+  background: var(--background-main, #E8E2FF);
+
   color: var(--text-main, #222);
   line-height: 1.5;
   letter-spacing: 0.01rem;
@@ -151,7 +302,7 @@ body {
 // ==========================================
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Nexa-Bold', $font-main;
-  /* El color principal ahora cambia según el tema */
+  // El color principal ahora cambia según el tema
   color: var(--primary, #1976d2);
 }
 
@@ -165,7 +316,7 @@ a {
 
 p, span, label, input, button {
   font-family: $font-main;
-  /* Aseguramos que hereden el color del body que ya es dinámico */
+  // Aseguramos que hereden el color del body que ya es dinámico
   color: inherit;
 }
 
@@ -215,5 +366,179 @@ p, span, label, input, button {
   transition: background 0.2s;
   &:hover, &:focus {
     opacity: 0.9;
+  }
+}
+
+
+
+
+/*
+// Indicadores de ordenamiento de Angular Material
+.mat-sort-header-container {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+// Ocultar la flecha predeterminada
+.mat-sort-header-arrow {
+  display: none !important;
+}
+
+// Mostrar indicador cuando no está ordenado
+.mat-sort-header-container::after {
+  content: "↕";
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  color: currentColor;
+}
+
+// Ordenamiento ascendente
+.mat-sort-header[aria-sort="ascending"]
+.mat-sort-header-container::after {
+  content: "↑";
+}
+
+// Ordenamiento descendente
+.mat-sort-header[aria-sort="descending"]
+.mat-sort-header-container::after {
+  content: "↓";
+}
+
+// Indicar que el encabezado es seleccionable
+.mat-sort-header {
+  cursor: pointer;
+}
+*/
+
+
+// ==========================================================
+// NEÓN: BUSCADOR EN MODO OSCURO
+// ==========================================================
+
+[data-theme="dark"] {
+
+  .mat-mdc-form-field {
+
+    // Texto del campo
+    --mdc-outlined-text-field-input-text-color: #0c0c0c;
+
+    // Texto de ayuda
+    --mdc-outlined-text-field-label-text-color: #D8C9EF;
+
+    // Color del borde
+    --mdc-outlined-text-field-outline-color: #7953AC;
+
+    // Color al pasar el cursor
+    --mdc-outlined-text-field-hover-outline-color: #B57AFF;
+
+    // Color cuando está seleccionado
+    --mdc-outlined-text-field-focus-outline-color: #00E5FF;
+
+    // Color de la etiqueta seleccionada
+    --mdc-outlined-text-field-focus-label-text-color: #00E5FF;
+
+    --mdc-outlined-text-field-caret-color: #00E5FF;
+
+    .mat-mdc-input-element {
+      color: #FFFFFF !important;
+
+      &::placeholder {
+        color: #D8C9EF !important;
+        opacity: 1;
+      }
+    }
+
+    .mat-mdc-form-field-icon-suffix {
+      color: #00E5FF;
+    }
+
+  }
+
+}
+
+// ==========================================================
+// NEÓN: PAGINADOR DE TABLAS EN MODO OSCURO
+// ==========================================================
+
+[data-theme="dark"] {
+
+  .mat-mdc-paginator {
+    background: #1A102E !important;
+    color: #F5F7FF !important;
+
+    border-top: 1px solid rgba(181, 122, 255, 0.25);
+
+    // Colores del paginador
+    --mat-paginator-container-background-color: #1A102E;
+    --mat-paginator-container-text-color: #F5F7FF;
+    --mat-paginator-enabled-icon-color: #00E5FF;
+    --mat-paginator-disabled-icon-color: #625477;
+
+    // Texto de elementos por página y cantidad de registros
+    .mat-mdc-paginator-page-size-label,
+    .mat-mdc-paginator-range-label {
+      color: #F5F7FF !important;
+    }
+
+    // Selector de cantidad de registros
+    .mat-mdc-select-value {
+      color: #FFFFFF !important;
+    }
+
+    // Flecha del selector
+    .mat-mdc-select-arrow {
+      color: #00E5FF !important;
+    }
+
+    // Borde del selector
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #7953AC !important;
+    }
+
+    // Flechas de navegación
+    .mat-mdc-paginator-icon {
+      fill: #00E5FF !important;
+    }
+
+    // Flechas deshabilitadas
+    button:disabled .mat-mdc-paginator-icon,
+    button[aria-disabled="true"] .mat-mdc-paginator-icon {
+      fill: #625477 !important;
+    }
+
+    // Efecto al pasar el cursor
+    button:not(:disabled):not([aria-disabled="true"]):hover {
+      background: rgba(107, 33, 168, 0.25);
+    }
+  }
+}
+
+[data-theme="dark"] {
+  --table-row-bg: #1E2F4F;
+  --table-row-alt-bg: #24385C;
+  --table-row-hover: #2F4772;
+
+  .mat-mdc-row,
+  .table tbody tr {
+    background: var(--table-row-bg) !important;
+
+    td {
+      background: transparent !important;
+      color: #F5F7FF !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+      box-shadow: none !important;
+    }
+
+    &:nth-child(even) {
+      background: var(--table-row-alt-bg) !important;
+    }
+
+    &:hover {
+      background: var(--table-row-hover) !important;
+    }
   }
 }

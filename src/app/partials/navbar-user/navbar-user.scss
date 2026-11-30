@@ -67,3 +67,77 @@
     font-size: 1.7rem;
   }
 }
+
+// ==========================================================
+// NEÓN: IDENTIDAD VISUAL DE LA BARRA SUPERIOR
+// ==========================================================
+
+.navbar-brand-neon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-brand-title {
+  font-family: Nexa-Bold, sans-serif;
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+
+  color: var(--brand-system, #6B21A8);
+
+  span {
+    color: var(--brand-school, #D000C8);
+
+    text-shadow:
+      0 0 6px var(--brand-glow, rgba(208, 0, 200, 0.25));
+  }
+}
+
+// Logo de la barra superior
+.navbar-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+
+  animation: neonNavbarPulse 3s ease-in-out infinite alternate;
+
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+// Efecto respiración
+@keyframes neonNavbarPulse {
+  0% {
+    filter:
+      drop-shadow(0 0 2px #7928FF)
+      drop-shadow(0 0 4px #7928FF);
+  }
+
+  50% {
+    filter:
+      drop-shadow(0 0 3px #00E5FF)
+      drop-shadow(0 0 6px #7928FF);
+  }
+
+  100% {
+    filter:
+      drop-shadow(0 0 3px #00E5FF)
+      drop-shadow(0 0 5px #D000C8);
+  }
+}
+
+// Accesibilidad
+@media (prefers-reduced-motion: reduce) {
+  .navbar-logo {
+    animation: none;
+    transition: none;
+  }
+
+  .navbar-logo:hover {
+    transform: none;
+  }
+}
