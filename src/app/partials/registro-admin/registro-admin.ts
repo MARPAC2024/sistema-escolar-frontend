@@ -90,7 +90,7 @@ export class RegistroAdmin implements OnInit {
     //Lógica para registrar o actualizar los datos del administrador
     this.enviando = true;
     this.administradoresService.registrarAdmin(this.admin).subscribe({
-      next: () => {
+      next: (response) => {
         //Dentro del response se puede obtener el mensaje de éxito o error del backend, así como los datos del administrador registrado
         this.enviando = false;
         console.log('Respuesta del backend:', response);

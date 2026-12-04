@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, ViewChild } from '@angular/core';
-import { MatPaginator } from '@angular/material/paginator';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
@@ -49,9 +49,29 @@ export class AdminScreen implements OnInit {
   @ViewChild(MatPaginator) set paginator(paginator: MatPaginator | undefined) {
     if (paginator) {
       this.dataSource.paginator = paginator;
+    } else {
+      this.dataSource.paginator = null;
     }
   }
 
+  // Paginación de la tabla Bootstrap: @for no consume automáticamente
+  // los registros paginados de MatTableDataSource.
+  public paginaActual = 0;
+  public tamanoPagina = 5;
+
+  public get inicioPagina(): number {
+    return this.paginaActual * this.tamanoPagina;
+  }
+
+  public get administradoresPaginados(): AdministradorApi[] {
+    return this.dataSource.data.slice(this.inicioPagina, this.inicioPagina + this.tamanoPagina);
+  }
+
+  public cambiarPagina(event: PageEvent): void {
+    this.paginaActual = event.pageIndex;
+    this.tamanoPagina = event.pageSize;
+  }
+  
   // Se ejecuta al cargar la pantalla
   ngOnInit(): void {
     // El nombre y el rol se toman de las cookies de sesión guardadas al iniciar sesión
@@ -64,6 +84,7 @@ export class AdminScreen implements OnInit {
   // Obtiene la lista de administradores y la asigna a la tabla
   public obtenerAdmins(): void {
     this.cargando = true;
+    this.paginaActual = 0;
     this.administradoresService.obtenerListaAdmins().pipe(
       finalize(() => this.cargando = false)
     ).subscribe({

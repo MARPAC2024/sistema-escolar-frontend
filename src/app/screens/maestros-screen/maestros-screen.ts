@@ -26,6 +26,7 @@ export class MaestrosScreen implements OnInit {
   private maestrosService = inject(MaestrosService);
   private notificationService = inject(NotificationService);
   private router = inject(Router);
+  private dialog = inject(MatDialog);
 
   public name_user: string = '';
   public rol: string = '';

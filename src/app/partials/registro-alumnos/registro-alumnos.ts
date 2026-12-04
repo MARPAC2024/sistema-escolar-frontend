@@ -5,9 +5,11 @@ import { MatDatepickerInputEvent } from '@angular/material/datepicker';
 import { SHARED_IMPORTS } from '../../shared/shared.imports';
 import { AlumnosService } from '../../services/alumnos-service';
 import { NotificationService } from '../../services/tools/notification-service';
-import { DatosAlumno, ErroresFormulario, RegistroAlumno } from '../../interfaces/usuarios.interfaces';
+import { ErroresFormulario, RegistroAlumno } from '../../interfaces/usuarios.interfaces';
 import { mensajeError } from '../../shared/mensaje-error';
 import { AdaptadorFechaEs, FORMATOS_FECHA_ES } from '../../shared/adaptador-fecha-es';
+
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-registro-alumnos',
@@ -24,15 +26,17 @@ import { AdaptadorFechaEs, FORMATOS_FECHA_ES } from '../../shared/adaptador-fech
 })
 export class RegistroAlumnos implements OnInit {
   @Input() rol: string = '';
-  @Input() datos_user: DatosAlumno = {} as DatosAlumno;
+  @Input() editar = false;
+  @Input() idUser = 0;
 
   private location = inject(Location);
+  private authService = inject(AuthService);
   private alumnosService = inject(AlumnosService);
   private notificationService = inject(NotificationService);
 
   public alumno: RegistroAlumno = this.alumnosService.esquemaAlumno();
   public errors: ErroresFormulario = {};
-  public editar: boolean = false;
+  public cargando = false;
   public enviando: boolean = false;
 
   // Variables para el campo de contraseña
@@ -46,6 +50,7 @@ export class RegistroAlumnos implements OnInit {
 
   ngOnInit(): void {
     this.alumno.rol = this.rol || 'alumno';
+    if (this.editar) this.cargarAlumno();
   }
 
   public regresar(): void {
@@ -90,7 +95,43 @@ export class RegistroAlumnos implements OnInit {
     });
   }
 
-  public actualizar(): void {}
+  public actualizar(): void {
+    if (this.enviando || this.cargando) return;
+    this.errors = this.alumnosService.validarAlumno(this.alumno, true);
+    if (Object.keys(this.errors).length > 0) return;
+    this.enviando = true;
+    this.alumnosService.actualizarAlumno({ ...this.alumno,
+      fecha_nacimiento: this.formatearFecha(this.alumno.fecha_nacimiento as Date) }).subscribe({
+      next: () => {
+        this.enviando = false;
+        if (this.alumno.email === this.authService.getUserEmail()) {
+          this.authService.actualizarNombreSesion(this.alumno.first_name, this.alumno.last_name);
+        }
+        this.notificationService.success('Alumno actualizado correctamente');
+        this.regresar();
+      },
+      error: (error) => {
+        this.enviando = false;
+        this.notificationService.error(mensajeError(error, 'Error al actualizar el alumno'));
+      }
+    });
+  }
+
+  private cargarAlumno(): void {
+    this.cargando = true;
+    this.alumnosService.obtenerAlumnoPorID(this.idUser).subscribe({
+      next: (response) => {
+        this.alumno = this.alumnosService.alumnoAFormulario(response);
+        this.fechaVisual = this.alumno.fecha_nacimiento;
+        this.cargando = false;
+      },
+      error: (error) => {
+        this.cargando = false;
+        this.notificationService.error(mensajeError(error, 'No se pudieron obtener los datos del alumno'));
+        this.regresar();
+      }
+    });
+  }
 
   // Se ejecuta al elegir una fecha en el calendario o al escribirla en el campo
   public changeFecha(event: MatDatepickerInputEvent<Date>): void {

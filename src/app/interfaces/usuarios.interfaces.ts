@@ -73,6 +73,7 @@ export interface AlumnoApi {
 
 // Modelo del formulario de registro de alumnos
 export interface RegistroAlumno {
+  id?: number;
   rol: string;
   matricula: string;
   first_name: string;
@@ -90,6 +91,7 @@ export interface RegistroAlumno {
 
 // Modelo del formulario de registro de maestros
 export interface RegistroMaestro {
+  id?: number;
   rol: string;
   id_trabajador: string;
   first_name: string;
@@ -107,6 +109,7 @@ export interface RegistroMaestro {
 
 //Interfaz datos de usuario de administrador
 export interface DatosAdministrador {
+  id?: number;
   rol: string;
   clave_admin: string;
   first_name: string;
@@ -149,3 +152,13 @@ export interface DatosAlumno {
 }
 
 
+
+export type DatosEnvioMaestro = Omit<RegistroMaestro, 'fecha_nacimiento'> & { fecha_nacimiento: string };
+export type DatosEnvioAlumno = Omit<RegistroAlumno, 'fecha_nacimiento'> & { fecha_nacimiento: string };
+export interface DatoGrafica { etiqueta: string; total: number; }
+export interface EstadisticasApi {
+  usuarios_por_rol: { administradores: number; maestros: number; alumnos: number };
+  maestros_por_area: DatoGrafica[];
+  materias_mas_impartidas: DatoGrafica[];
+  alumnos_por_edad: DatoGrafica[];
+}

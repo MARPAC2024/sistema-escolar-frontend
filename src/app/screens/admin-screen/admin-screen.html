@@ -38,45 +38,43 @@
             <tbody>
 
               <!-- Se recorren los administradores obtenidos del backend -->
-              @for (element of administradores; track element.id; let i = $index) {
+              @for (element of administradoresPaginados; track element.id; let i = $index) {
                 <tr>
-                  <!-- <td class="text-center">{{ i + 1 }}</td> -->
-                  <td class="text-center">{{ i + 1 }}</td>
+				  <!-- <td class="text-center">{{ i + 1 }}</td> -->
+                  <td class="text-center">{{ inicioPagina + i + 1 }}</td>
                   <td>{{ element.clave_admin }}</td>
                   <td>{{ element.user.first_name }} {{ element.user.last_name }}</td>
                   <td>{{ element.user.email }}</td>
                   <td>{{ element.rfc }}</td>
                   <td>{{ element.ocupacion }}</td>
 
-            <!-- Acciones: se usan botones para que sean accesibles con teclado -->
-            <ng-container matColumnDef="editar">
-              <th mat-header-cell *matHeaderCellDef class="text-center">Editar</th>
-              <td mat-cell *matCellDef="let element" class="td-editar">
-                <button type="button" class="btn btn-link p-0" 
+                  <!-- Acciones: se usan botones para que sean accesibles con teclado -->
+                  <td class="td-editar text-center">
+                    <button type="button" class="btn btn-link p-0"
 				  aria-label="Editar administrador"
                   (click)="goEditar(element.id)">
-                  <i class="bi bi-pencil-square"></i>
-                </button>
-              </td>
-            </ng-container>
+                      <i class="bi bi-pencil-square"></i>
+                    </button>
+                  </td>
 
-            <!-- Botón eliminar -->
-			<ng-container matColumnDef="eliminar">
-              <th mat-header-cell *matHeaderCellDef class="text-center">Eliminar</th>
-              <td mat-cell *matCellDef="let element" class="td-eliminar">
-                <button type="button" class="btn btn-link p-0" aria-label="Eliminar administrador"
-                  (click)="delete(element.id, element.user.id, element.user.first_name + ' ' + element.user.last_name)">
-                  <i class="bi bi-trash3-fill"></i>
-                </button>
-              </td>
-            </ng-container>
-
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                  <!-- Botón eliminar -->
+                  <td class="td-eliminar text-center">
+                    <button type="button" class="btn btn-link p-0" aria-label="Eliminar administrador"
+                      (click)="delete(element.id, element.user.id, element.user.first_name + ' ' + element.user.last_name)">
+                      <i class="bi bi-trash3-fill"></i>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
           </table>
         </div>
 
         <mat-paginator
+          [length]="dataSource.data.length"
+          [pageIndex]="paginaActual"
+          [pageSize]="tamanoPagina"
+          (page)="cambiarPagina($event)"
           [pageSizeOptions]="[5, 10, 20]"
           showFirstLastButtons
           aria-label="Seleccionar página de administradores">
