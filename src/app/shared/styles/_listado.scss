@@ -68,6 +68,7 @@ $sombra-card: 0 4px 24px rgba(0, 0, 0, 0.07);
   color: $color-texto-tema;
   text-align: center;
   text-transform: capitalize;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
@@ -99,6 +100,7 @@ $sombra-card: 0 4px 24px rgba(0, 0, 0, 0.07);
 /* Solo la tabla hace scroll horizontal; el paginador permanece visible */
 .mat-elevation-z8 {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: none;
 }
 

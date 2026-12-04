@@ -118,7 +118,7 @@
               <th mat-header-cell *matHeaderCellDef class="text-center">Eliminar</th>
               <td mat-cell *matCellDef="let element" class="td-eliminar">
                 <button type="button" class="btn btn-link p-0" aria-label="Eliminar maestro"
-                  (click)="delete(element.id, element.user.id)">
+                  (click)="delete(element.id, element.user.id, element.user.first_name + ' ' + element.user.last_name)">
                   <i class="bi bi-trash3-fill"></i>
                 </button>
               </td>
@@ -130,7 +130,7 @@
             <!-- Mensaje cuando el filtro no encuentra coincidencias -->
             <tr *matNoDataRow>
               <td class="text-center p-3" [attr.colspan]="displayedColumns.length">
-                No se encontraron maestros con ese nombre o apellido.
+                No se encontraron Maestros con ese Nombre o Apellido.
               </td>
             </tr>
 

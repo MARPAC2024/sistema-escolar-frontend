@@ -61,15 +61,14 @@
         </a>
       </li>
 
-      <!-- Pendiente: Gráficas se habilitará cuando exista su ruta
-      <li>
-        <a routerLink="/graficas" routerLinkActive="active" (click)="closeSidebar()">
-          <mat-icon>bar_chart</mat-icon>
-          <span>Gráficas</span>
-        </a>
-      </li>
-      -->
-
+      @if (canSeeGraphsItem()) {
+        <li>
+          <a routerLink="/graficas" routerLinkActive="active" (click)="closeSidebar()">
+            <mat-icon>bar_chart</mat-icon>
+            <span>Gráficas</span>
+          </a>
+        </li>
+      }
     </ul>
 
     <button type="button" class="logout-btn" (click)="logout()">

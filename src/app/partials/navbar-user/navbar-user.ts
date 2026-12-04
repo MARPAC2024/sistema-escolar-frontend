@@ -1,6 +1,7 @@
 import { Component, EventEmitter, HostListener, inject, OnInit, Output } from '@angular/core';
 import { SHARED_IMPORTS } from '../../shared/shared.imports';
 import { Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../services/auth-service';
 
 @Component({

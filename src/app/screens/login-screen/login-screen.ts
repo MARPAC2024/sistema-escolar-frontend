@@ -119,6 +119,8 @@ export class LoginScreen implements OnInit {
         this.load = false;
       }, (error) => {
         this.load = false;
+        // Mostrar mensaje de error
+        // El backend explica el motivo: credenciales incorrectas, usuario sin rol o sin perfil
         const mensaje = mensajeError(
           error,
           'Credenciales inválidas. Por favor, inténtalo de nuevo.'
